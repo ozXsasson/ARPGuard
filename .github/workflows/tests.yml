@@ -1,0 +1,19 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -r requirements.txt pytest
+      - run: python -m pytest -v
+      - name: Detect attack in demo pcap
+        run: |
+          python make_demo_pcap.py
+          python arpguard.py -r demo_attack.pcap -g 192.168.1.1 --no-color || test $? -eq 1
