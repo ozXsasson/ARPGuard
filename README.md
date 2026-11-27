@@ -8,7 +8,7 @@ ARPGuard watches ARP traffic on your LAN, live or from a pcap, and raises alerts
 
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue) ![Scapy](https://img.shields.io/badge/scapy-2.5%2B-green) ![MITRE](https://img.shields.io/badge/MITRE%20ATT%26CK-T1557.002-red) ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
----
+![How ARPGuard works](docs/how-it-works.png)
 
 ## Detection rules
 
@@ -36,18 +36,9 @@ python3 make_demo_pcap.py
 python3 arpguard.py -r demo_attack.pcap -g 192.168.1.1
 ```
 
-Example output:
+This is what it prints on the demo capture. One run catches all five rules:
 
-```
-[*] Analyzing demo_attack.pcap ...
-2025-11-24 18:00:08 [CRITICAL] ARP-002 GATEWAY_SPOOF - Gateway 192.168.1.1 is now claimed by de:ad:be:ef:00:66 (expected aa:bb:cc:00:00:01) - likely Man-in-the-Middle
-2025-11-24 18:00:08 [WARNING ] ARP-001 MAC_CHANGED - IP 192.168.1.20 changed MAC aa:bb:cc:00:00:20 -> de:ad:be:ef:00:66
-2025-11-24 18:00:08 [WARNING ] ARP-003 MAC_MULTI_IP - MAC de:ad:be:ef:00:66 claims 3 IPs: 192.168.1.1, 192.168.1.20, 192.168.1.66
-2025-11-24 18:00:10 [WARNING ] ARP-005 UNSOLICITED_FLOOD - de:ad:be:ef:00:66 sent 5 unsolicited ARP replies in 10s (poisoning pattern)
-2025-11-24 18:00:16 [WARNING ] ARP-004 ETH_ARP_MISMATCH - Ethernet source de:ad:be:ef:00:66 sent ARP claiming sender MAC aa:bb:cc:00:00:30 for 192.168.1.30
-
-[*] Done: 25 ARP packets, 1 critical, 4 warning alerts
-```
+![ARPGuard terminal output](docs/terminal.png)
 
 ## Live monitoring
 
